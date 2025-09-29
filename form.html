@@ -1,0 +1,58 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Форма кандидата</title>
+  <style>
+    body { font-family: sans-serif; padding: 10px; background: #f9f9f9; }
+    label { display: block; margin: 8px 0 4px; font-weight: bold; }
+    input, textarea { width: 100%; padding: 6px; border: 1px solid #ccc; border-radius: 6px; }
+    button { margin-top: 12px; padding: 10px; width: 100%; border: none; background: #2a9d8f; color: white; border-radius: 8px; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <h3>Форма кандидата</h3>
+  <form id="myform">
+    <label>Никнейм лидера</label><input name="leader" required>
+    <label>Ник кандидата</label><input name="candidate" required>
+    <label>Метод назначения (отчет/доверка)</label><input name="method">
+    <label>Фракция</label><input name="fraction">
+    <label>Форумный аккаунт</label><input name="forum">
+    <label>Ссылка на одобренную RP биографию</label><input name="rp_bio">
+    <label>Discord</label><input name="discord">
+    <label>VK (Оригинальный адрес)</label><input name="vk">
+    <label>RegIP/LastIP</label><input name="ip">
+    <label>Привязка почты и ВК/Telegram (Скриншот)</label><input name="binds">
+    <label>Возраст</label><input name="age">
+    <label>Дата назначения</label><input name="date">
+    <label>Ранг назначения</label><input name="rank">
+    <button type="submit">Отправить</button>
+  </form>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    const form = document.getElementById("myform");
+
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      const data = {
+        "Никнейм лидера": form.leader.value,
+        "Ник кандидата": form.candidate.value,
+        "Метод назначения": form.method.value,
+        "Фракция": form.fraction.value,
+        "Форумный аккаунт": form.forum.value,
+        "RP биография": form.rp_bio.value,
+        "Discord": form.discord.value,
+        "VK": form.vk.value,
+        "RegIP/LastIP": form.ip.value,
+        "Привязка": form.binds.value,
+        "Возраст": form.age.value,
+        "Дата назначения": form.date.value,
+        "Ранг": form.rank.value
+      };
+      tg.sendData(JSON.stringify(data));
+      tg.close();
+    });
+  </script>
+</body>
+</html>
